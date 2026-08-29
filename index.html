@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Perfect Day ♡</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Floating decorations -->
+
+    <div class="floating flower flower-one">✿</div>
+    <div class="floating flower flower-two">✿</div>
+
+    <div class="floating heart heart-one">♡</div>
+    <div class="floating heart heart-two">♡</div>
+
+    <div class="floating star star-one">✦</div>
+    <div class="floating star star-two">✧</div>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <div class="logo" onclick="showHome()">
+            <span class="logo-heart">♡</span>
+            <span>My Perfect Day</span>
+        </div>
+
+        <div class="nav-links">
+
+            <button onclick="showHome()">
+                Home
+            </button>
+
+            <button onclick="showJournal()">
+                My Day
+            </button>
+
+        </div>
+
+        <button
+            class="nav-add-button"
+            onclick="openModal()">
+
+            + Add Moment
+
+        </button>
+
+    </nav>
+
+
+    <!-- =========================
+         HOME
+    ========================== -->
+
+    <main id="homePage">
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="tiny-label">
+                    ✿ MY LITTLE JOURNAL ✿
+                </div>
+
+                <h1>
+                    A day in
+                    <br>
+                    <span>my life ♡</span>
+                </h1>
+
+                <p class="hero-description">
+
+                    Little moments.
+                    Random thoughts.
+                    Cute memories.
+
+                    <br>
+
+                    Everything that made today
+                    <i>mine.</i>
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <button
+                        class="primary-button"
+                        onclick="openModal()">
+
+                        ✨ Start my day
+
+                    </button>
+
+                    <button
+                        class="secondary-button"
+                        onclick="showJournal()">
+
+                        View journal →
+
+                    </button>
+
+                </div>
+
+                <div class="hero-note">
+
+                    ✎ today's little reminder:
+
+                    <span>
+                        you don't need a perfect day
+                        to make a beautiful memory.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Scrapbook -->
+
+            <div class="scrapbook">
+
+                <div class="tape"></div>
+
+                <div class="scrap-card">
+
+                    <div class="scrap-date">
+
+                        <span id="homeDate">
+                            TODAY
+                        </span>
+
+                        <span>♡</span>
+
+                    </div>
+
+                    <h2>
+                        today looked like...
+                    </h2>
+
+                    <div class="hero-gif">
+
+                        <img
+                            src="https://media.giphy.com/media/Rt3h03l3NpjuWSaQQr/giphy.gif"
+                            alt="Cute morning GIF">
+
+                    </div>
+
+                    <p class="scrap-quote">
+
+                        "A collection of tiny moments
+                        that somehow became my whole day."
+
+                    </p>
+
+                    <div class="mini-tags">
+
+                        <span>☀️ morning</span>
+                        <span>☕ coffee</span>
+                        <span>💻 work</span>
+
+                    </div>
+
+                    <div class="scribble">
+                        ♡ ♡ ♡
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Features -->
+
+        <section class="features">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🎀
+                </div>
+
+                <h3>
+                    Tell your story
+                </h3>
+
+                <p>
+                    Write down the little things
+                    you don't want to forget.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🧸
+                </div>
+
+                <h3>
+                    Add cute GIFs
+                </h3>
+
+                <p>
+                    Pick an animation that
+                    matches your mood.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📸
+                </div>
+
+                <h3>
+                    Keep memories
+                </h3>
+
+                <p>
+                    Add photos and turn your
+                    day into a scrapbook.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Stats -->
+
+        <section class="stats">
+
+            <div class="stat">
+                <strong id="homeMomentCount">0</strong>
+                <span>little moments</span>
+            </div>
+
+            <div class="stat">
+                <strong id="homePhotoCount">0</strong>
+                <span>photos</span>
+            </div>
+
+            <div class="stat">
+                <strong id="homeGifCount">0</strong>
+                <span>cute GIFs</span>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         JOURNAL
+    ========================== -->
+
+    <main id="journalPage" class="hidden">
+
+        <section class="journal-heading">
+
+            <div class="tiny-label">
+                ✿ MY DAY ✿
+            </div>
+
+            <h1 id="journalDate">
+                My Day
+            </h1>
+
+            <p>
+                Here's what today looked like ♡
+            </p>
+
+            <div class="journal-actions">
+
+                <button
+                    class="primary-button"
+                    onclick="openModal()">
+
+                    + Add moment
+
+                </button>
+
+                <button
+                    class="secondary-button"
+                    onclick="replayDay()">
+
+                    ▶ Replay my day
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Timeline -->
+
+        <section class="timeline-section">
+
+            <div
+                id="timeline"
+                class="timeline">
+
+            </div>
+
+            <div
+                id="emptyJournal"
+                class="empty-journal">
+
+                <div class="empty-gif">
+
+                    <img
+                        src="https://media.giphy.com/media/5vhAdcO2LNHqrbs8s1/giphy.gif"
+                        alt="Cute sleepy GIF">
+
+                </div>
+
+                <h3>
+                    Your day is still empty ♡
+                </h3>
+
+                <p>
+                    Start adding little moments
+                    to create your story.
+                </p>
+
+                <button
+                    class="primary-button"
+                    onclick="openModal()">
+
+                    Add my first moment ✨
+
+                </button>
+
+            </div>
+
+
+            <button
+                class="timeline-add"
+                onclick="openModal()">
+
+                ✦ add another little moment ✦
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         ADD MOMENT MODAL
+    ========================== -->
+
+    <div
+        id="modal"
+        class="modal">
+
+        <div class="modal-box">
+
+            <button
+                class="close-modal"
+                onclick="closeModal()">
+
+                ×
+
+            </button>
+
+
+            <div class="modal-header">
+
+                <div class="tiny-label">
+                    ✿ NEW MEMORY
+                </div>
+
+                <h2>
+                    What happened? ♡
+                </h2>
+
+                <p>
+                    Tell future-you about
+                    this little moment.
+                </p>
+
+            </div>
+
+
+            <!-- Time -->
+
+            <label for="momentTime">
+                When?
+            </label>
+
+            <input
+                id="momentTime"
+                type="time"
+                value="09:00">
+
+
+            <!-- Category -->
+
+            <label>
+                What kind of moment?
+            </label>
+
+            <div
+                class="category-grid"
+                id="categoryGrid">
+
+
+                <button
+                    type="button"
+                    class="category active"
+                    data-category="Morning"
+                    data-icon="☀️">
+
+                    <span class="category-icon">☀️</span>
+                    <span>Morning</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="category"
+                    data-category="Sleep"
+                    data-icon="😴">
+
+                    <span class="category-icon">😴</span>
+                    <span>Sleep</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="category"
+                    data-category="Food"
+                    data-icon="☕">
+
+                    <span class="category-icon">☕</span>
+                    <span>Food</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="category"
+                    data-category="Study"
+                    data-icon="📚">
+
+                    <span class="category-icon">📚</span>
+                    <span>Study</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="category"
+                    data-category="Coding"
+                    data-icon="💻">
+
+                    <span class="category-icon">💻</span>
+                    <span>Coding</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="category"
+                    data-category="Hangout"
+                    data-icon="🧑‍🤝‍🧑">
+
+                    <span class="category-icon">🧑‍🤝‍🧑</span>
+                    <span>Hangout</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="category"
+                    data-category="Shopping"
+                    data-icon="🛍️">
+
+                    <span class="category-icon">🛍️</span>
+                    <span>Shopping</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="category"
+                    data-category="Travel"
+                    data-icon="🚗">
+
+                    <span class="category-icon">🚗</span>
+                    <span>Travel</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="category"
+                    data-category="Music"
+                    data-icon="🎧">
+
+                    <span class="category-icon">🎧</span>
+                    <span>Music</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="category"
+                    data-category="Gaming"
+                    data-icon="🎮">
+
+                    <span class="category-icon">🎮</span>
+                    <span>Gaming</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="category"
+                    data-category="Relax"
+                    data-icon="🧸">
+
+                    <span class="category-icon">🧸</span>
+                    <span>Relax</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="category"
+                    data-category="Night"
+                    data-icon="🌙">
+
+                    <span class="category-icon">🌙</span>
+                    <span>Night</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="category"
+                    data-category="Other"
+                    data-icon="✨">
+
+                    <span class="category-icon">✨</span>
+                    <span>Other</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- Title -->
+
+            <label for="momentTitle">
+                Give this moment a name
+            </label>
+
+            <input
+                id="momentTitle"
+                type="text"
+                placeholder="my morning coffee ☕">
+
+
+            <!-- Story -->
+
+            <label for="momentStory">
+                Tell the story
+            </label>
+
+            <textarea
+                id="momentStory"
+                placeholder="I woke up late today..."></textarea>
+
+
+            <!-- GIF -->
+
+            <label>
+                Pick a cute GIF ✨
+            </label>
+
+            <div
+                class="gif-grid"
+                id="gifGrid">
+
+            </div>
+
+
+            <!-- Photo -->
+
+            <label for="momentPhoto">
+                Add a photo 📸
+            </label>
+
+            <input
+                id="momentPhoto"
+                type="file"
+                accept="image/*">
+
+            <div
+                id="imagePreview"
+                class="image-preview">
+
+            </div>
+
+
+            <!-- Save -->
+
+            <button
+                class="save-button"
+                onclick="addMoment()">
+
+                Save this memory ♡
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         REPLAY
+    ========================== -->
+
+    <div
+        id="replayScreen"
+        class="replay-screen">
+
+        <button
+            class="close-replay"
+            onclick="closeReplay()">
+
+            ×
+
+        </button>
+
+        <div class="replay-inner">
+
+            <div class="tiny-label">
+                ✿ REPLAYING MY DAY ✿
+            </div>
+
+            <div
+                id="replayContent"
+                class="replay-content">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
